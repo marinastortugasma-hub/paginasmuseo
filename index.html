@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Museo Regional Comunitario de la Tortuga Marina – Mazatán</title>
+  <meta name="description" content="Museo Regional Comunitario de la Tortuga Marina: conservación, educación ambiental y protección de la fauna y flora de Mazatán." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="portada.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4fbf9;
+      --fg:#0f1f1f;
+      --muted:#5a6b6a;
+      --brand:#0a8f8a; /* turquesa mar */
+      --brand-2:#146356; /* verde selva */
+      --accent:#f8b400; /* arena/sol */
+      --white:#ffffff;
+      --card:#ffffff;
+      --shadow:0 10px 35px rgba(0,0,0,.08);
+      --radius:22px;
+      --radius-sm:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;}
+    img{max-width:100%;display:block}
+    a{color:var(--brand);text-decoration:none}
+    .container{width:min(1100px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand);color:#fff;padding:.9rem 1.2rem;border-radius:999px;font-weight:700;box-shadow:var(--shadow);transition:.2s transform ease,.2s opacity}
+    .btn:hover{transform:translateY(-2px)}
+    .btn--ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+    .tag{display:inline-block;background:rgba(20,99,86,.1);color:var(--brand-2);padding:.35rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700}
+
+    /* Header / Hero */
+    header.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg, rgba(10,143,138,.12), transparent 60%), url('https://images.unsplash.com/photo-1544551763-7ef420be2eeb?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;}
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25));z-index:0}
+    .hero__inner{position:relative;z-index:1;color:#fff;padding:clamp(90px,10vw,140px) 0}
+    .hero__title{font-size:clamp(2rem, 4vw + .5rem, 4rem);line-height:1.05;margin:0 0 .8rem;font-weight:800;font-family:Nunito,Montserrat,sans-serif}
+    .hero__subtitle{font-size:clamp(1rem,1.3vw + .6rem,1.3rem);max-width:58ch;opacity:.95}
+    .hero__cta{margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+    .wave{position:absolute;bottom:-1px;left:0;width:100%;height:auto;z-index:1}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;backdrop-filter:blur(8px);background:rgba(244,251,249,.75);border-bottom:1px solid rgba(0,0,0,.05);z-index:5}
+    .nav__inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem}
+    .brand__logo{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 30% 30%, #20c997, #0a8f8a);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:var(--shadow)}
+    .brand__name{font-weight:800}
+    .menu{display:flex;gap:1rem;flex-wrap:wrap}
+    .menu a{padding:.55rem .9rem;border-radius:999px;font-weight:700;color:#0b2726}
+    .menu a:hover{background:rgba(10,143,138,.12)}
+
+    /* Section base */
+    section{padding:clamp(48px,7vw,84px) 0}
+    h2.section-title{font-size:clamp(1.6rem,2.2vw+1rem,2.4rem);margin:0 0 1rem;font-family:Nunito,Montserrat,sans-serif}
+    p.lead{font-size:1.1rem;color:var(--muted);max-width:70ch}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .about__card{background:var(--card);padding:1.2rem;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+    .kpi{background:linear-gradient(180deg, #fff, #edf7f6);border-radius:16px;padding:1rem;box-shadow:var(--shadow);text-align:center}
+    .kpi strong{font-size:1.6rem;display:block}
+
+    /* Projects */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1rem}
+    .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{aspect-ratio:16/10;object-fit:cover}
+    .card__body{padding:1rem}
+
+    /* Gallery */
+    .gallery{columns:1;column-gap:1rem}
+    @media(min-width:700px){.gallery{columns:2}}
+    @media(min-width:1000px){.gallery{columns:3}}
+    .gallery figure{break-inside:avoid;margin:0 0 1rem;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .gallery figcaption{padding:.6rem .8rem;color:var(--muted);font-size:.9rem}
+
+    /* Services */
+    .service{display:flex;gap:1rem;align-items:flex-start;background:var(--card);padding:1rem;border-radius:var(--radius-sm);box-shadow:var(--shadow)}
+
+    /* News */
+    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    form{display:grid;gap:.8rem}
+    input,textarea{width:100%;padding:.9rem;border:1.5px solid #d9e7e5;border-radius:12px;background:#fff;font:inherit}
+    textarea{min-height:120px}
+
+    .map{border:0;border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow);min-height:280px}
+
+    /* Footer */
+    footer{background:#0c2f2d;color:#daf4f2}
+    .footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.4rem}
+    .footer__grid a{color:#daf4f2}
+
+    /* Print styles */
+    @media print{
+      .nav, .hero__cta, .wave, .map, .no-print{display:none !important}
+      body{background:#fff}
+      section{padding:18px 0}
+      .card, .about__card, .service{box-shadow:none;border:1px solid #e0e0e0}
+      a::after{content:" (" attr(href) ")";font-weight:400;font-size:.9em}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">🐢</div>
+        <div class="brand__name">Museo Regional Comunitario de la Tortuga Marina</div>
+      </div>
+      <div class="menu" role="navigation" aria-label="Secciones del sitio">
+        <a href="#about">Conócenos</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#gallery">Galería</a>
+        <a href="#services">Servicios</a>
+        <a href="#news">Productos</a>
+        <a href="#contact">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="overlay"></div>
+    <div class="container hero__inner">
+      <span class="tag">Mazatán, Chiapas • Conservación</span>
+      <h1 class="hero__title">Protegemos la tortuga marina y la riqueza natural de nuestra región</h1>
+      <p class="hero__subtitle">Somos una organización comunitaria dedicada a la conservación de la tortuga marina y a la protección de la fauna y flora de Mazatán. Impulsamos educación ambiental, monitoreos, eventos y el desarrollo del futuro Museo Regional.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#projects">Ver proyectos</a>
+        <a class="btn btn--ghost" href="#contact">Quiero colaborar</a>
+      </div>
+    </div>
+    <!-- Wave divider -->
+    <svg class="wave" viewBox="0 0 1440 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#f4fbf9" d="M0,64L40,48C80,32,160,0,240,5.3C320,11,400,53,480,58.7C560,64,640,32,720,42.7C800,53,880,107,960,128C1040,149,1120,139,1200,122.7C1280,107,1360,85,1400,74.7L1440,64L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z" />
+    </svg>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <h2 class="section-title">Quiénes somos</h2>
+      <div class="about">
+        <div>
+          <p class="lead">Nacimos desde la comunidad para proteger a las tortugas marinas que anidan en nuestras playas, así como otras especies de fauna y flora locales. Trabajamos con voluntariado, escuelas, pescadores y autoridades para conservar y educar.</p>
+          <div class="about__card">
+            <strong>Misión</strong>
+            <p>Conservar la tortuga marina y la biodiversidad de Mazatán mediante programas de monitoreo, rescate, educación ambiental y participación comunitaria.</p>
+            <strong>Visión</strong>
+            <p>Un territorio donde la comunidad y la naturaleza coexisten en equilibrio, con un <em>Museo Regional</em> vivo que inspira a nuevas generaciones.</p>
+            <div class="kpis" aria-label="Indicadores de impacto">
+              <div class="kpi"><strong id="kpi1">0</strong><span>Nidos monitoreados</span></div>
+              <div class="kpi"><strong id="kpi2">0</strong><span>Crias liberadas</span></div>
+              <div class="kpi"><strong id="kpi3">0</strong><span>Voluntarios</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="tortuga1.jpg" alt="Tortuga marina acercándose al mar" style="border-radius:var(--radius);box-shadow:var(--shadow);">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container">
+      <h2 class="section-title">Proyectos y Programas</h2>
+      <p class="lead">Estas son algunas de nuestras líneas de acción. Cada tarjeta puede llevar a una página con más detalles, resultados y cómo participar.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="investigacion2.jpg" alt="Liberación de crías de tortuga al atardecer">
+          <div class="card__body">
+            <h3>Monitoreo y protección de nidos</h3>
+            <p>Patrullajes, marcaje y resguardo de nidos para maximizar la tasa de eclosión.</p>
+            <a href="#contact" class="btn btn--ghost">Quiero apoyar</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="taller3.jpg" alt="Estudiantes en actividad de educación ambiental">
+          <div class="card__body">
+            <h3>Educación ambiental comunitaria</h3>
+            <p>Talleres, charlas y materiales didácticos en escuelas y centros comunitarios.</p>
+            <a href="#contact" class="btn btn--ghost">Quiero apoyar</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="flora4.jpg" alt="Manglar y aves locales">
+          <div class="card__body">
+            <h3>Fauna y flora de la región</h3>
+            <p>Registro y protección de especies clave: manglares, aves, reptiles y polinizadores.</p>
+            <a href="#gallery" class="btn btn--ghost">Ver galería</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="container">
+      <h2 class="section-title">Galería</h2>
+      <p class="lead">Momentos que nos inspiran: monitoreos, liberaciones, manglares y comunidad. (Haz clic para ampliar.)</p>
+      <div class="gallery" aria-live="polite">
+        <figure>
+          <img src="momento5.jpg" alt="Tortuga marina bajo el agua" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          <figcaption>Tortuga rescatada</figcaption>
+        </figure>
+        <figure>
+          <img src="momento6.jpg" alt="Manglar de Mazatán" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          <figcaption>Tortuga regresando a su habitat</figcaption>
+        </figure>
+        <figure>
+          <img src="momento7.jpg" alt="Liberación de crías" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          <figcaption>Liberación comunitaria</figcaption>
+        </figure>
+        <figure>
+          <img src="momento8.jpg" alt="Playa al amanecer" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          <figcaption>Liberación comunitaria</figcaption>
+        </figure>
+        <figure>
+          <img src="momento9.jpg" alt="Aves costeras" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          <figcaption>Liberación comunitaria</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SERVICES / PRODUCTS -->
+    <section id="services" class="container">
+      <h2 class="section-title">Servicios y productos</h2>
+      <div class="cards">
+        <div class="service">
+          <div style="font-size:1.8rem">🎓</div>
+          <div>
+            <h3>Visitas guiadas</h3>
+            <p>Recorridos educativos por zona costera y actividades del futuro museo. Descuentos para escuelas.</p>
+          </div>
+        </div>
+        <div class="service">
+          <div style="font-size:1.8rem">🧪</div>
+          <div>
+            <h3>Talleres</h3>
+            <p>Identificación de especies, restauración de manglar, reciclaje creativo y ciencia ciudadana.</p>
+          </div>
+        </div>
+        <div class="service">
+          <div style="font-size:1.8rem">🛍️</div>
+          <div>
+            <h3>Productos solidarios</h3>
+            <p>Playeras, tazas y Gorras. Lo recaudado apoya la conservación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS / POSTS -->
+    <section id="news" class="container">
+      <h2 class="section-title">Produtos</h2>
+      <div class="news">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?q=80&w=1200&auto=format&fit=crop" alt="Voluntariado en playa">
+          <div class="card__body">
+            <h3>Llavero</h3>
+            <p>Más de 120 kg de residuos retirados con apoyo de escuelas y pescadores.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1599845478253-6fb4a0dee85c?q=80&w=1200&auto=format&fit=crop" alt="Nido protegido">
+          <div class="card__body">
+            <h3>Taza</h3>
+            <p>Incremento del 18% en nidos monitoreados respecto al año anterior.</p>
+
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493618848786-caa2802c50c9?q=80&w=1200&auto=format&fit=crop" alt="Taller con niñas y niños">
+          <div class="card__body">
+            <h3>Gorra</h3>
+            <p>Material didáctico abierto y dinámicas para primaria.</p>
+
+          </div>
+        </article>
+                <article class="card">
+          <img src="https://images.unsplash.com/photo-1493618848786-caa2802c50c9?q=80&w=1200&auto=format&fit=crop" alt="Taller con niñas y niños">
+          <div class="card__body">
+            <h3>Playera infantil</h3>
+            <p>Material didáctico abierto y dinámicas para primaria.</p>
+
+          </div>
+        </article>        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493618848786-caa2802c50c9?q=80&w=1200&auto=format&fit=crop" alt="Taller con niñas y niños">
+          <div class="card__body">
+            <h3>Playera de adulto</h3>
+            <p>Material didáctico abierto y dinámicas para primaria.</p>
+
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+      <h2 class="section-title">Contacto</h2>
+      <div class="contact">
+        <div>
+          <form onsubmit="handleSubmit(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+              <div>
+                <label for="name">Nombre</label>
+                <input id="name" name="name" required placeholder="Tu nombre">
+              </div>
+              <div>
+                <label for="email">Correo</label>
+                <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com">
+              </div>
+            </div>
+            <div>
+              <label for="subject">Asunto</label>
+              <input id="subject" name="subject" required placeholder="Quiero colaborar / Visita / Donación">
+            </div>
+            <div>
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" required placeholder="Cuéntanos en qué te gustaría participar"></textarea>
+            </div>
+            <button class="btn" type="submit">Enviar mensaje</button>
+            <p id="formMsg" role="status" style="margin: .4rem 0 0; color: var(--brand-2);"></p>
+          </form>
+          <div style="margin-top:1rem">
+            <strong>Redes sociales</strong>
+            <p>
+              <a href="https://www.facebook.com/share/p/1FH4qmS4YK/" target="_blank" rel="noopener">Facebook</a>
+            </p>
+            <strong>Correo</strong>
+            <p><a href="mailto:museoregionalcomunitario2020@outlook.com">museoregionalcomunitario2020@outlook.com</a></p>
+            <strong>Teléfono</strong>
+            <p><a href="tel:+52 964 112 5748">+52 964 112 5748</a></p>
+          </div>
+        </div>
+        <div>
+          <iframe class="map" title="Mapa de ubicación" 
+            src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d246755.4445391177!2d-92.51811284555643!3d14.90620712539767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m0!4m3!3m2!1d14.901159999999999!2d-92.43334999999999!5e0!3m2!1ses-419!2smx!4v1757206791812!5m2!1ses-419!2smx" width="100%" height="320" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="padding:28px 0">
+      <div class="footer__grid">
+        <div>
+          <div class="brand" style="margin-bottom:.6rem">
+            <div class="brand__logo" aria-hidden="true">🐢</div>
+            <div class="brand__name">Museo Regional Comunitario de la Tortuga Marina</div>
+          </div>
+          <p style="max-width:60ch;opacity:.9">Trabajo comunitario por la conservación de la tortuga marina, la fauna y flora de Mazatán. Gracias a voluntarios, escuelas y aliados.</p>
+        </div>
+        <div>
+          <strong>Enlaces</strong>
+          <ul style="list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.4rem">
+            <li><a href="#about">Conócenos</a></li>
+            <li><a href="#projects">Proyectos</a></li>
+            <li><a href="#gallery">Galería</a></li>
+            <li><a href="#services">Servicios</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <ul style="list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.4rem">
+            <li><a href="mailto:museoregionalcomunitario2020@outlook.com">museoregionalcomunitario2020@outlook.com</a></li>
+            <li><a href="tel:+52964 112 5748">+52 (964) 112 5748</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100063527950802" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:1rem;opacity:.7;font-size:.9rem">© <span id="year"></span> Museo Regional Comunitario de la Tortuga Marina – Mazatán. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" aria-hidden="true" style="position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:2rem;z-index:50">
+    <figure style="max-width:1000px;width:100%">
+      <img id="lightboxImg" src="" alt="" style="width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow)">
+      <figcaption id="lightboxCap" style="color:#fff;margin-top:.6rem;text-align:center"></figcaption>
+    </figure>
+    <button class="btn" style="position:absolute;top:16px;right:16px" onclick="closeLightbox()">Cerrar</button>
+  </div>
+
+  <script>
+    // KPIs animados (ejemplo, ajusta con tus datos reales)
+    const kpis = [
+      { id: 'kpi1', value: 540 },
+      { id: 'kpi2', value: 23800 },
+      { id: 'kpi3', value: 180 }
+    ];
+    kpis.forEach(({id, value}) => animateCounter(id, value));
+
+    function animateCounter(id, end) {
+      const el = document.getElementById(id);
+      let start = 0; const dur = 1200; const t0 = performance.now();
+      const step = t => {
+        const p = Math.min((t - t0)/dur, 1);
+        el.textContent = Math.round(p*end).toLocaleString('es-MX');
+        p < 1 && requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // Lightbox simple
+    function openLightbox(src, alt){
+      const box = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = alt || '';
+      document.getElementById('lightboxCap').textContent = alt || '';
+      box.style.display = 'flex';
+      box.setAttribute('aria-hidden','false');
+    }
+    function closeLightbox(){
+      const box = document.getElementById('lightbox');
+      box.style.display = 'none';
+      box.setAttribute('aria-hidden','true');
+    }
+
+    // Formulario (demo local)
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      // Aquí puedes hacer fetch('/api/contacto', {method:'POST', body: JSON.stringify(data)})
+      document.getElementById('formMsg').textContent = '¡Gracias! Te contactaremos pronto.';
+      form.reset();
+    }
+
+    // Año dinámico en footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
